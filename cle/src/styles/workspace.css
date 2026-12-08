@@ -39,3 +39,26 @@ body[data-density=compact] .workspace-home { --section-gap:24px; }body[data-dens
 @media(max-width:1100px) { .workspace-action-grid>a { padding:20px; }.workspace-home-columns { grid-template-columns:minmax(0,1fr) 290px;gap:28px; }.workspace-brand small { display:none; } }
 @media(max-width:760px) { .workspace-welcome { align-items:flex-start; }.workspace-welcome h1 { font-size:26px; }.workspace-action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.workspace-home-columns { grid-template-columns:minmax(0,1fr); }.workspace-library-link { flex-wrap:wrap; }.workspace-experiment-empty { flex-direction:column; }.workspace-breadcrumb { padding-right:0; }.workspace-home-footer { flex-wrap:wrap; } }
 @media(prefers-reduced-motion:reduce) { .workspace-action-grid>a,.workspace-action-grid svg,.workspace-note-list>a { transition:none!important; }.workspace-action-grid>a:hover>span:last-child svg { transform:none; } }
+
+/* Compact shared chrome and clearer task hierarchy inside the signed-in area. */
+.portal-app .workspace-header { margin-top:12px;padding:15px 20px 12px;border-radius:14px;box-shadow:var(--shadow-soft) }
+.workspace-brand small,.workspace-action-top small {display:none}
+.workspace-brand .brand-mark {width:32px;height:32px}
+.workspace-quick .quick-link.is-current,.workspace-directory summary:hover {color:var(--green);background:var(--green-soft)}
+.workspace-directory-body,.quick-overflow-list {box-shadow:var(--shadow-raised)}
+.workspace-home .workspace-welcome {background:linear-gradient(115deg,var(--green-soft),var(--paper));border:0;padding:24px}
+.workspace-home .workspace-welcome h1 {font-size:clamp(23px,2.3vw,32px);font-weight:650;line-height:1.35}
+.workspace-home .workspace-action-grid>a {gap:10px;padding:19px;border-color:var(--line-soft);border-radius:14px}
+.workspace-action-grid>a:nth-child(4n+2) .workspace-action-top>svg {background:#ffedf4;color:#b83663}
+.workspace-action-grid>a:nth-child(4n+3) .workspace-action-top>svg {background:#eeedff;color:#5852bd}
+.workspace-action-grid>a:nth-child(4n+4) .workspace-action-top>svg {background:#dff8f1;color:#087c68}
+.workspace-home .workspace-action-grid>a:hover {border-color:var(--green);box-shadow:var(--shadow-soft)}
+.workspace-home .workspace-action-grid strong {font-weight:650}
+.workspace-home .workspace-action-grid>a>span:last-child {font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.workspace-home .workspace-note-list>a:hover {background:var(--hover-paper)}
+@media(max-width:760px){
+ .portal-app .workspace-header {padding:12px;margin-top:8px}
+ .workspace-home .workspace-welcome {padding:18px;flex-wrap:wrap;gap:12px}
+ .workspace-home .workspace-action-grid {gap:10px}
+ .workspace-home .workspace-action-grid>a {padding:14px;overflow-wrap:anywhere}
+}

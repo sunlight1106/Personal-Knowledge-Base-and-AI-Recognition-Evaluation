@@ -10,7 +10,7 @@ export const themePalettes: ReadonlyArray<{ id: Accent; label: string; descripti
   { id: 'blue', label: '雾蓝', description: '冷纸 · 湖蓝' },
   { id: 'violet', label: '鸢尾', description: '淡灰 · 烟紫' },
 ]
-const defaultAccent: Accent = 'sage'
+const defaultAccent: Accent = 'blue'
 const state = reactive<{ theme: Theme; preference: ThemePreference; accent: Accent; density: Density }>({ theme: 'light', preference: 'system', accent: defaultAccent, density: 'comfortable' })
 let scope = 'guest'
 let listening = false

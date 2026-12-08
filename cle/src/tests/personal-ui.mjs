@@ -195,11 +195,11 @@ try {
   assert(!fixture.querySelector('.recognition-image') && button('上传并预览发送内容').disabled, 'Rejecting invalid image clears prior file to prevent wrong-image submission')
   app.unmount(); URL.createObjectURL=originalBlobUrl; URL.revokeObjectURL=originalRevoke
 
-  themeStore.useAccount(1001); themeStore.setPreference('dark'); themeStore.setAccent('blue'); themeStore.setDensity('compact')
+  themeStore.useAccount(1001); themeStore.setPreference('dark'); themeStore.setAccent('rose'); themeStore.setDensity('compact')
   themeStore.useAccount(1002)
-  assert(themeStore.state.preference==='system' && themeStore.state.accent==='sage' && themeStore.state.density==='comfortable', 'Appearance preferences do not bleed into another account')
+  assert(themeStore.state.preference==='system' && themeStore.state.accent==='blue' && themeStore.state.density==='comfortable', 'Appearance preferences do not bleed into another account')
   themeStore.useAccount(1001)
-  assert(themeStore.state.preference==='dark' && themeStore.state.accent==='blue' && themeStore.state.density==='compact', 'Appearance preferences survive returning to the same account')
+  assert(themeStore.state.preference==='dark' && themeStore.state.accent==='rose' && themeStore.state.density==='compact', 'Appearance preferences survive returning to the same account')
   tokenStorage.set('synthetic-session-token'); authStore.state.user={id:1001}; await authStore.logout()
   assert(logoutCalls===1 && !tokenStorage.get() && authStore.state.user===null, 'Logout revokes server session and clears browser authentication')
   // Two-tab race simulation: localStorage changes before its queued storage event.

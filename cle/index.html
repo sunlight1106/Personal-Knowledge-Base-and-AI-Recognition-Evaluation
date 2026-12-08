@@ -3,14 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f7f2" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261013-pages" />
     <meta name="description" content="个人知识库与 AI 识别评测：整理知识、记录笔记，使用个人模型识别图片并对比实验结果。" />
     <meta name="pkb-ai-evaluation-build" content="2026.10.05" />
     <title>个人知识库与 AI 识别评测 | Personal Knowledge Base and AI Recognition Evaluation</title>
   </head>
   <body>
-    <div id="app"></div>
+    <style>
+      .pkb-boot { min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;font:600 18px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#183453;background:#fff }
+      .pkb-boot svg { display:block;overflow:visible }
+      .pkb-boot path { transform-origin:42px 58px }
+      @media (prefers-color-scheme:dark){.pkb-boot{color:#edf6ff;background:#151b24}}
+      @media (prefers-reduced-motion:no-preference){
+        .pkb-boot:not([data-still]) path { animation:pkb-open .48s cubic-bezier(.2,.72,.28,1) both }
+        .pkb-boot:not([data-still]) path:last-child { animation-delay:.08s }
+        @keyframes pkb-open { from{transform:scaleX(.1) translateY(6px);opacity:.15} to{transform:none;opacity:1} }
+      }
+    </style>
+    <div id="app"><div class="pkb-boot" role="status">
+      <svg width="84" height="74" viewBox="0 0 84 74" aria-hidden="true">
+        <path d="M42 61Q28 51 6 55V15Q25 10 42 21Z" fill="#00aeec"/>
+        <path d="M42 61Q57 51 78 55V15Q60 10 42 21Z" fill="#79d9fc"/>
+        <path d="M42 60V21Q49 12 65 6V45Q50 51 42 60" fill="#fb7299"/>
+      </svg>
+      <span>个人知识库</span>
+    </div></div>
+    <script src="/boot.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
