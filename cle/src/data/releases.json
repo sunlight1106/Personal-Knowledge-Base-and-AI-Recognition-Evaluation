@@ -1,6 +1,39 @@
 {
-  "current": "0.15",
+  "current": "0.16",
   "releases": [
+    {
+      "version": "0.16",
+      "status": "draft",
+      "date": "",
+      "title": {
+        "zh": "学习工作台与启动界面焕新",
+        "en": "A refreshed workspace and launch experience"
+      },
+      "added": [
+        {
+          "zh": "首页新增笔记、每日词汇、代码实验、识别实验四个快捷入口。可按关键词筛选下方功能，按 Esc 清空。",
+          "en": "Open notes, vocabulary, the code lab or image recognition from the home page. Filter tools by keyword and clear with Escape."
+        }
+      ],
+      "improved": [
+        {
+          "zh": "新增轻量翻页开屏，调整手机布局与工作台配色。Windows 启动器在准备期间显示活动条，保留启动日志。",
+          "en": "A brief page-opening animation, responsive layout and updated workspace colors. The Windows launcher now shows activity while preparing and keeps the startup log."
+        }
+      ],
+      "fixed": [
+        {
+          "zh": "更新 DOMPurify 至 3.5.0，修复旧版模板内容净化问题。",
+          "en": "Upgrade DOMPurify to 3.5.0 to address template sanitization issues."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "新账号默认雾蓝。原有账号保留配色，可在外观设置中切换。开屏尊重减少动态效果和暂停动画设置。",
+          "en": "New accounts default to blue. Existing appearance preferences are preserved. The splash respects reduced motion and paused animation settings."
+        }
+      ]
+    },
     {
       "version": "0.15",
       "status": "published",
