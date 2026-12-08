@@ -29,13 +29,7 @@
       </svg>
       <span>个人知识库</span>
     </div></div>
-    <script>
-      try {
-        const boot = document.querySelector('.pkb-boot')
-        if (localStorage.getItem('pkb:ambient-motion') === 'paused') boot.setAttribute('data-still','')
-        if (localStorage.getItem('pkb:ui-language') === 'en') boot.querySelector('span').textContent = 'Personal Knowledge Base'
-      } catch {}
-    </script>
+    <script src="/boot.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
