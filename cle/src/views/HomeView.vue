@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import LanguageToggle from '@/components/LanguageToggle.vue'
-import { uiText } from '@/i18n'
+import { uiLanguage, uiText } from '@/i18n'
 
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import BrandMark from '@/components/BrandMark.vue'
 import AmbientWaves from '@/components/AmbientWaves.vue'
@@ -20,11 +20,27 @@ const chapters = [
   { id: 'learning', number: '02', label: 'A LITTLE, EVERY DAY', title: '学习，自有节奏。', intro: '用场景理解词义，用搭配建立记忆。每天多记住一点。', links: [{ title: '每日词汇', to: '/app/vocabulary', text: '听读、拼写与间隔复习' }, { title: '英语学习库', to: '/app/notes?library=%E8%8B%B1%E8%AF%AD%E5%AD%A6%E4%B9%A0', text: '积累表达与学习笔记' }, { title: '学习设置', to: '/app/settings?section=workflow', text: '安排自己的练习目标' }] },
   { id: 'recognition', number: '03', label: 'EXPLORE WITH AI', title: '探索，有迹可循。', intro: '带着问题理解图片与资料，保存输入、配置和实验结果。', links: [{ title: '识别实验', to: '/app/upload', text: '图片理解与识别' }, { title: '模型目录', to: '/models', text: '查看模型能力' }, { title: '优化对比', to: '/app/comparisons', text: '并列查看实验结果' }] },
 ]
+const label = (zh: string, en: string) => uiLanguage.value === 'en' ? en : zh
+const shortcuts = [
+  { to: '/app/notes', icon: 'note', zh: '我的笔记', en: 'Notes' },
+  { to: '/app/vocabulary', icon: 'book', zh: '每日词汇', en: 'Vocabulary' },
+  { to: '/app/code-lab', icon: 'terminal', zh: '代码实验', en: 'Code lab' },
+  { to: '/app/upload', icon: 'images', zh: '识别实验', en: 'Image lab' },
+]
+const query = ref('')
+const matched = computed(() => {
+  const key = query.value.trim().toLowerCase()
+  if (!key) return chapters
+  return chapters.map(c => ({ ...c, links: c.links.filter(l =>
+    [c.title, l.title, l.text, uiText(c.title), uiText(l.title), uiText(l.text), l.to]
+      .join(' ').toLowerCase().includes(key)
+  ) })).filter(c => c.links.length)
+})
 </script>
 <template>
   <div class="lab-docs lab-home">
     <header class="home-header">
-      <RouterLink to="/" class="home-brand"><BrandMark /><span>{{ uiText('个人知识库') }}<small>A SPACE FOR YOUR MIND</small></span></RouterLink>
+      <RouterLink to="/" class="home-brand"><BrandMark /><span>{{ uiText('个人知识库') }}</span></RouterLink>
       <nav class="home-navigation" :aria-label="uiText('首页导航')"><a href="#collection">{{ uiText('探索空间') }}</a><RouterLink to="/vocabulary-test">{{ uiText('测试词汇量') }}</RouterLink><RouterLink to="/docs">{{ uiText('使用文档') }}</RouterLink><RouterLink to="/models">{{ uiText('模型目录') }}</RouterLink><LanguageToggle /><MotionToggle /><RouterLink :to="enter" class="home-enter">{{ authStore.state.user ? uiText('进入工作台') : uiText('登录平台') }}<AppIcon name="arrow" :size="16" /></RouterLink></nav>
     </header>
     <main>
@@ -32,8 +48,13 @@ const chapters = [
         <AmbientWaves />
         <div class="home-hero-copy">
           <p class="home-eyebrow"><span aria-hidden="true" />{{ uiText('个人知识库与 AI 识别评测') }}</p>
-          <h1 id="home-title">{{ uiText('让知识有序。') }}<br /><span>{{ uiText('让探索有迹。') }}</span></h1>
-          <p class="home-hero-description">{{ uiText('一个安静的空间，收藏知识与灵感。') }}<br />{{ uiText('记录所学，积累词汇，让每一次思考都有下一页。') }}</p>
+          <h1 id="home-title">{{ label('今天想学点什么？', 'What will you learn today?') }}</h1>
+          <p class="home-hero-description">{{ label('写一篇笔记，练习单词，或动手跑一段代码。', 'Take a note, practise vocabulary or step through some code.') }}</p>
+          <nav class="launch-grid" :aria-label="label('常用功能', 'Shortcuts')">
+            <RouterLink v-for="item in shortcuts" :key="item.to" :to="item.to">
+              <AppIcon :name="item.icon" :size="23" />{{ label(item.zh, item.en) }}
+            </RouterLink>
+          </nav>
           <div class="home-intro-actions"><RouterLink :to="enter" class="home-primary">{{ uiText('进入工作台') }} <AppIcon name="arrow" :size="18" /></RouterLink><RouterLink to="/docs">{{ uiText('从使用指南开始') }} <span aria-hidden="true">↗</span></RouterLink></div>
           <p class="home-hero-footnote"><span>{{ uiText('记录') }}</span><i aria-hidden="true" /><span>{{ uiText('学习') }}</span><i aria-hidden="true" /><span>{{ uiText('探索') }}</span></p>
         </div>
@@ -44,10 +65,17 @@ const chapters = [
       </section>
       <div class="home-assessment"><VocabularyAssessmentEntry /></div>
       <section id="collection" class="home-collection" aria-labelledby="collection-title">
-        <header class="home-section-head"><div><p class="home-eyebrow">A PLACE FOR WHAT MATTERS</p><h2 id="collection-title">{{ uiText('为日常积累，留出空间。') }}</h2></div><p>{{ uiText('从今天的小小一步开始。') }}</p></header>
+        <header class="home-section-head">
+          <h2 id="collection-title">{{ label('探索空间', 'Explore') }}</h2>
+          <label class="tool-filter">
+            <AppIcon name="search" :size="18" />
+            <input v-model="query" type="search" :placeholder="label('筛选下方功能', 'Filter tools below')" :aria-label="label('筛选下方功能', 'Filter tools below')" @keydown.esc="query = ''" />
+          </label>
+        </header>
+        <p v-if="!matched.length" role="status">{{ label('没有匹配的功能。', 'No matching tools.') }} <button class="reset-filter" @click="query = ''">{{ label('清空筛选', 'Clear filter') }}</button></p>
         <div class="home-chapters">
-          <section v-for="chapter in chapters" :id="chapter.id" :key="chapter.id" class="home-chapter water-surface" :aria-labelledby="`${chapter.id}-title`"><AmbientWaves variant="pool" class="surface-watermark" />
-            <div class="home-chapter-label"><span>{{ chapter.number }}</span><small>{{ chapter.label }}</small></div>
+          <section v-for="chapter in matched" :id="chapter.id" :key="chapter.id" class="home-chapter water-surface" :aria-labelledby="`${chapter.id}-title`"><AmbientWaves variant="pool" class="surface-watermark" />
+            <div class="home-chapter-label" aria-hidden="true"><AppIcon :name="chapter.id === 'knowledge' ? 'folder' : chapter.id === 'learning' ? 'book' : 'model'" :size="24" /></div>
             <h3 :id="`${chapter.id}-title`" class="lab-heading"><a class="heading-anchor" :href="`#${chapter.id}`" :aria-label="(uiText('定位到') + (chapter.title))">#</a>{{ uiText(chapter.title) }}</h3><p>{{ uiText(chapter.intro) }}</p>
             <ul class="home-chapter-links"><li v-for="item in chapter.links" :key="item.to"><RouterLink :to="item.to"><div><strong>{{ uiText(item.title) }}</strong><span>{{ uiText(item.text) }}</span></div><AppIcon name="arrow" :size="15" /></RouterLink></li></ul>
           </section>

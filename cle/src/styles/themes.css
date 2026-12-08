@@ -93,3 +93,15 @@
 @media(max-width:1100px) { .theme-palette-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) { .appearance-options { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { .theme-palette { transition:none; } }
+
+/* Sky palette. Preserve explicit account palettes and the system theme. */
+:root:not([data-theme=dark])[data-accent=blue],:root:not([data-theme=dark]) .theme-preview[data-palette=blue] {
+  --canvas:#f6f8fb;--paper:#fff;--code-paper:#f2f6fb;
+  --ink:#20252e;--ink-strong:#151b25;--ink-soft:#465264;--muted:#606b7a;
+  --line:#dce4ee;--line-soft:#edf1f5;
+  --green:#007ca4;--green-soft:#e2f6ff;--hover-paper:#f1faff;--brand-solid:#007da7;--on-dark:#fff;
+}
+:root[data-theme=dark][data-accent=blue],:root[data-theme=dark] .theme-preview[data-palette=blue] {
+  --canvas:#131922;--paper:#1d2532;--green:#74d7ff;--brand-solid:#185c7b;--green-soft:#203f54;
+}
+:root {--shadow-soft:0 3px 14px #10254506;--shadow-raised:0 9px 30px #17334e10}
